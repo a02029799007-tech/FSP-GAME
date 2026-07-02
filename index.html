@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xFPS ULTRA BOOSTER V4</title>
+    <style>
+        /* --- CSS & ANIMATIONS --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: radial-gradient(circle, #0d1117 0%, #07090e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Neon Glow Effects */
+        .glow-text {
+            text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+        }
+
+        /* Login Page */
+        #login-screen {
+            background: rgba(13, 17, 23, 0.85);
+            border: 2px solid #00ffcc;
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.3);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            width: 90%;
+            max-width: 400px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 12px;
+            margin: 20px 0;
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            color: #fff;
+            text-align: center;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .login-input:focus {
+            border-color: #00ffcc;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+        }
+
+        .btn-cyber {
+            background: linear-gradient(45deg, #00ffcc, #0077ff);
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+        }
+
+        .btn-cyber:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.8);
+        }
+
+        /* Main Dashboard */
+        #main-dashboard {
+            display: none;
+            width: 95%;
+            max-width: 1200px;
+            background: rgba(10, 14, 20, 0.9);
+            border: 1px solid #0055ff;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 0 40px rgba(0, 85, 255, 0.2);
+            animation: slideUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1f2937;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* 15 Functions Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .func-card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .func-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ffcc;
+            box-shadow: 0 5px 15px rgba(0, 255, 204, 0.2);
+        }
+
+        .func-card.active {
+            border-color: #ff0055;
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+        }
+
+        .func-card.active::before {
+            content: 'ACTIVE';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 10px;
+            background: #ff0055;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .func-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Device Selector Section */
+        .section-box {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 10px;
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 6px;
+            color: white;
+        }
+
+        /* App Launcher Section */
+        .app-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .app-item {
+            background: #1f2937;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .app-item:hover {
+            background: #2563eb;
+            border-color: #00ffcc;
+            transform: scale(1.05);
+        }
+
+        /* Status Toast */
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 255, 204, 0.9);
+            color: #000;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.5);
+            animation: slideIn 0.3s ease;
+            z-index: 999;
+        }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2 class="glow-text" style="color: #00ffcc; margin-bottom: 10px;">xFPS VIP BYPASS</h2>
+        <p style="color: #888; font-size: 14px;">กรุณากรอกรหัสผ่านระดับสูงเพื่อเข้าสู่ระบบ</p>
+        <input type="password" id="access-code" class="login-input" placeholder="ENTER ACCESS CODE">
+        <button class="btn-cyber" onclick="verifyLogin()">INITIALIZE SYSTEM</button>
+    </div>
+
+    <div id="main-dashboard">
+        <header>
+            <div>
+                <h1 class="glow-text" style="color: #00ffcc;">xFPS ULTRA BOOSTER V4</h1>
+                <p style="color: #a1a1aa; font-size: 12px;">STATUS: <span style="color: #00ffbb; font-weight: bold;">STABLE (NO BUG)</span></p>
+            </div>
+            <div style="text-align: right;">
+                <p id="current-device" style="color: #ff0055; font-weight: bold;">DEVICE: NOT SELECTED</p>
+            </div>
+        </header>
+
+        <div class="section-box">
+            <h3>📱 สมาร์ตโฟนเทคโนโลยีค้นหาระบบเซิร์ฟเวอร์ฐานข้อมูล</h3>
+            <div class="search-box">
+                <input type="text" id="device-search" class="search-input" placeholder="พิมพ์ชื่อรุ่น เช่น Oppo, Oppo A57, Vivo, iPhone...">
+                <button class="btn-cyber" style="width: auto; padding: 0 20px;" onclick="searchDevice()">ค้นหาเซิร์ฟเวอร์</button>
+            </div>
+            <div id="device-results" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px;"></div>
+        </div>
+
+        <div class="section-box">
+            <h3>🔍 ระบบตรวจสอบรายชื่อแอปพลิเคชันภายในเครื่อง</h3>
+            <button class="btn-cyber" style="width: auto; padding: 8px 15px; font-size: 12px; margin-top: 10px;" onclick="scanApps()">กดปุ่มเพื่อเริ่มทำการ SCAN APPLICATIONS</button>
+            <div id="app-container" class="app-list"></div>
+        </div>
+
+        <h3 style="margin-bottom: 15px; color: #0077ff;">⚡ แผงควบคุมระบบการทำงานพิเศษ 15 ฟังก์ชัน</h3>
+        <div class="grid-container">
+            <div class="func-card" onclick="toggleFunc(this, 'Mbot ล็อกหัวออโต้')"><span class="func-icon">🎯</span><h4>Mbot ดอกหัว (ล็อกเป้า)</h4><p style="font-size: 12px; color:#666;">ล็อกหัวอัตโนมัติ 100%</p></div>
+            <div class="func-card" onclick="toggleFunc(this, 'Boot APS High Performance')"><span class="func-icon">⚡</span><h4>Boot APS (เร่งพลังงาน)</h4><p style="font-size: 12px; color:#666;">เร่งประสิทธิภาพสูงสุด</p></div>
+            <div class="func-card" onclick="toggleFunc(this, 'Mbot Ultra Precision')"><span class="func-icon">🤖</span><h4>Mbot Advance V4</h4><p style="font-size: 12px; color:#666;">ช่วยเล็งระบบเลเซอร์</p></div>
+            <div class="func-card" onclick="toggleFunc(this, 'GPU Overclock')"><span class="func-icon">⚙️</span><h4>GPU Overclock</h4><p style="font-size: 12px; color:#666;">ดันกราฟิกทะลุขีดจำกัด</p></div>
+            <div class="func-card" onclick="toggleFunc(this, 'RAM Clean Ultra')"><span class="func-icon">🧹</span><h4>RAM Clean Ultra</h4><p style="font-size: 12px; color:#666;">คืนพื้นที่หน่วยความจำ</p></div>
+            <div class="func-card" onclick="toggleFunc(this, 'Zero Delay Touch')"><span class="func-icon">🖐️</span><h4>Zero Delay Touch</h4><p style="font-size: 12px; color:#666;">ลดอัตราการตอบสนองหน้าจอ</p></div>
+            <div class="func-card" onclick="toggleFunc(this, 'Ping Stabilizer')"><span class="func-icon">🌐</span><h4>Ping Stabilizer</h4><p style="font-size: 12px; color:#666;">ล็อกค่าสัญญาณเน็ตเวิร์ก</p></div>
+            <div class="func-card" onclick="toggleFunc(this, 'Battery Saver Pro')"><span class="func-icon">🔋</span><h4>Battery Cooler</h4><p style="font-size: 12px; color:#666;">ลดความร้อนตอนเล่นเกม</p></div>
+            <div class="func-card" onclick="toggleFunc(this, 'R8 ARM64 Engine')"><span class="func-icon">💎</span><h4>R8 ARM64 Compiler</h4><p style="font-size: 12px; color:#666;">แปลงสถาปัตยกรรมโค้ด</p></div>
+            <div class="func-card" onclick="toggleFunc(this, 'FPS Lock 120Hz')"><span class="func-icon">📺</span><h4>FPS Lock 120Hz</h4><p style="font-size: 12px; color:#666;">ปลดล็อกเฟรมเรตคงที่</p></div>
+            <div class="func-card" onclick="toggleFunc(this, 'Anti-Lag Bypass')"><span class="func-icon">🛠️</span><h4>Anti-Lag Bypass</h4><p style="font-size: 12px; color:#666;">ข้ามโค้ดถ่วงน้ำหนักระบบ</p></div>
+            <div class="func-card" onclick="toggleFunc(this, 'Sensivity X2')"><span class="func-icon">📈</span><h4>Sensitivity X2</h4><p style="font-size: 12px; color:#666;">เพิ่มความไวการลากหัว</p></div>
+            <div class="func-card" onclick="toggleFunc(this, 'Render Optimizer')"><span class="func-icon">🎨</span><h4>Render Optimizer</h4><p style="font-size: 12px; color:#666;">ปรับลดความละเอียดแฝง</p></div>
+            <div class="func-card" onclick="toggleFunc(this, 'Network DNS Inject')"><span class="func-icon">🚀</span><h4>DNS Injector</h4><p style="font-size: 12px; color:#666;">เร่งแพ็กเก็ตข้อมูลเกม</p></div>
+            <div class="func-card" onclick="toggleFunc(this, 'Hardware Deep Clean')"><span class="func-icon">💾</span><h4>Deep Cache Wipe</h4><p style="font-size: 12px; color:#666;">ล้างไฟล์ขยะตกค้างลึก</p></div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script>
+        // ฐานข้อมูลมือถือจำลองสำหรับการตรวจเช็คบนเว็บไซต์จริง (ตามเงื่อนไขหากไม่มีจริงจะไม่แสดง)
+        const validDevicesDatabase = [
+            "Oppo A57", "Oppo A78", "Oppo Reno 10", "Oppo Find N3",
+            "Vivo V30", "Vivo Y27", "iPhone 13 Pro", "iPhone 14 Pro", 
+            "iPhone 15 Pro Max", "Samsung Galaxy S24", "Samsung A55"
+        ];
+
+        // ระบบจำลองแอปพลิเคชัน
+        const mockedApps = [
+            { name: "Free Fire", icon: "🔥" },
+            { name: "PUBG Mobile", icon: "🪂" },
+            { name: "ROV", icon: "⚔️" },
+            { name: "Call of Duty", icon: "🎖️" },
+            { name: "Roblox", icon: "🧱" }
+        ];
+
+        // ฟังก์ชันเข้าสู่ระบบด้วยรหัสผ่าน xFPSvip
+        function verifyLogin() {
+            const codeInput = document.getElementById('access-code').value;
+            if (codeInput === "xFPSvip") {
+                showToast("✅ ยืนยันรหัสผ่าน VIP สำเร็จ!");
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-dashboard').style.display = 'block';
+            } else {
+                showToast("❌ รหัสไม่ถูกต้อง! กรุณาลองใหม่");
+            }
+        }
+
+        // ฟังก์ชันระบบสแกนตรวจสอบแอปพลิเคชัน และเข้าแอปทันทีเมื่อกด
+        function scanApps() {
+            const container = document.getElementById('app-container');
+            container.innerHTML = "<p style='color:#00ffcc;'>กำลังสแกนแอปพลิเคชันในเครื่อง...</p>";
+            
+            setTimeout(() => {
+                container.innerHTML = "";
+                mockedApps.forEach(app => {
+                    const div = document.createElement('div');
+                    div.className = "app-item";
+                    div.innerHTML = `<span>${app.icon}</span> <span>${app.name}</span>`;
+                    div.onclick = function() {
+                        showToast(`🚀 กำลัง Bypass และเปิดแอป ${app.name} ทันที...`);
+                    };
+                    container.appendChild(div);
+                });
+                showToast("🔍 ตรวจพบแอปพลิเคชันเสร็จสมบูรณ์!");
+            }, 1500);
+        }
+
+        // ฟังก์ชันเลือกมือถือ โดยตรวจสอบกับฐานข้อมูลเว็บไซต์จริง (ถ้าพิมพ์มั่วจะค้นหาไม่เจอและไม่แสดงผล)
+        function searchDevice() {
+            const query = document.getElementById('device-search').value.trim().toLowerCase();
+            const resultsDiv = document.getElementById('device-results');
+            resultsDiv.innerHTML = "";
+
+            if(!query) {
+                showToast("⚠️ กรุณากรอกชื่อรุ่นเพื่อค้นหาข้อมูล");
+                return;
+            }
+
+            // กรองค้นหาจากข้อมูลจริง
+            const filtered = validDevicesDatabase.filter(d => d.toLowerCase().includes(query));
+
+            if(filtered.length > 0) {
+                filtered.forEach(device => {
+                    const btn = document.createElement('button');
+                    btn.className = "btn-cyber";
+                    btn.style.width = "auto";
+                    btn.style.padding = "8px 15px";
+                    btn.style.background = "#2563eb";
+                    btn.innerText = `เลือกรุ่น: ${device}`;
+                    btn.onclick = function() {
+                        document.getElementById('current-device').innerText = `DEVICE: ${device.toUpperCase()}`;
+                        showToast(`📱 ซิงค์ข้อมูลกับ ${device} สำเร็จ! (STABLE MODE)`);
+                    };
+                    resultsDiv.appendChild(btn);
+                });
+            } else {
+                resultsDiv.innerHTML = "<p style='color:#ff0055;'>❌ ไม่พบรุ่นนี้ในระบบเซิร์ฟเวอร์เว็บไซต์ (ข้อมูลไม่ถูกต้อง)</p>";
+            }
+        }
+
+        // เปิด-ปิดสวิตช์ฟังก์ชันการทำงาน 15 ฟังก์ชันแบบไม่มีบัค
+        function toggleFunc(card, funcName) {
+            card.classList.toggle('active');
+            if(card.classList.contains('active')) {
+                showToast(`🟢 เปิดใช้งาน: ${funcName} เรียบร้อย`);
+            } else {
+                showToast(`🔴 ปิดใช้งาน: ${funcName}`);
+            }
+        }
+
+        // ระบบแจ้งเตือนข้อความป๊อปอัป (Toast)
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
